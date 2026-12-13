@@ -4,7 +4,14 @@ import nukescripts
 
 def get_active_viewer_node():
     viewer_window = nuke.activeViewer()
-    viewer = viewer_window.node()
+    if viewer_window is None:
+        old_selection = nuke.selectedNodes()
+        viewer = nuke.createNode("Viewer")
+        nukescripts.clear_selection_recursive()
+        for node in old_selection:
+            node["selected"].setValue(True)
+    else:
+        viewer = viewer_window.node()
     return viewer
 
 
@@ -107,7 +114,6 @@ def unlock_connection(inputIndex):
 def connect_selected_to_viewer(inputIndex):
     """Patch for built-in nukescripts method.
 Connects the selected node to the given viewer input index, ignoring errors if no node is selected."""
-    print(inputIndex)
     viewer = get_active_viewer_node()
     selection = get_selection()
     lock_knob = get_lock_knob(inputIndex)
