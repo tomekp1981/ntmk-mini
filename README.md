@@ -2,4 +2,6 @@
 
 Add following section to your **init.py** file.
 
-`nuke.pluginAddPath('/path/to/ntmk-mini')`
+    import nuke
+    
+    nuke.pluginAddPath('/path/to/ntmk-mini')
